@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Higiene das Mãos - Caderno Oficial da Anvisa / OMS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de Cabeçalho Institucional (Design Clean) -->
+  <header class="header-bar">
+    <div class="brand">
+      <div class="brand-icon">🧼</div>
+      <div class="brand-text">
+        <h1>Higiene das Mãos em Serviços de Saúde</h1>
+        <span>Série Segurança do Paciente e Qualidade • Anvisa / Ministério da Saúde / OMS</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div id="badgeProgressText" style="font-size:0.85rem; font-weight:700; color:var(--primary); background:var(--primary-light); padding:6px 14px; border-radius:20px;">
+        0/3 Concluídos
+      </div>
+      <button id="toggleAudioBtn" class="btn-secondary">🔊 Som</button>
+    </div>
+  </header>
+
+  <!-- Abas de Navegação Superior -->
+  <nav class="nav-tabs-container">
+    <button id="tabStepsBtn" class="tab-btn active">
+      <span>🧴</span> 1. Os 5 Passos da Técnica (Anvisa)
+    </button>
+    <button id="tabMomentsBtn" class="tab-btn">
+      <span>🖐️</span> 2. Os 5 Momentos (OMS)
+    </button>
+    <button id="tabCertBtn" class="tab-btn">
+      <span>🏅</span> 3. Certificado de Proficiência
+    </button>
+  </nav>
+
+  <!-- Palco Central -->
+  <main class="main-stage">
+    <div class="content-card">
+
+      <!-- ================= ABA 1: OS 5 PASSOS DA TÉCNICA (CAPÍTULO 7) ================= -->
+      <section id="sectionSteps">
+        <div class="section-header">
+          <h2>🧴 Os 5 Passos Anatômicos da Técnica</h2>
+          <p>Baseado no Capítulo 7 do Caderno da Anvisa. Arraste e solte os 5 passos para ordenar a sequência oficial:</p>
+        </div>
+
+        <!-- Seletor de Procedimento (Álcool vs Sabão) -->
+        <div class="method-switch">
+          <button id="btnMethodAlcohol" class="method-btn active">
+            <span>🧴</span> Fricção Alcoólica (20 a 30s)
+          </button>
+          <button id="btnMethodSoap" class="method-btn">
+            <span>🚰</span> Lavagem com Água e Sabonete (40 a 60s)
+          </button>
+        </div>
+
+        <!-- Feedback de Validação -->
+        <div id="stepsFeedback" class="feedback-box"></div>
+
+        <!-- Lista de Cartões (5 Passos Arrastáveis) -->
+        <div id="stepsContainer" class="steps-grid"></div>
+
+        <!-- Botão de Verificação -->
+        <div style="margin-top: 18px; display:flex; justify-content:space-between; align-items:center;">
+          <button id="btnVerifySteps" class="btn-primary">
+            <span>🔍</span> Validar Sequência da Anvisa
+          </button>
+          <small style="color:var(--text-muted); font-weight:600;">5 passos anatômicos essenciais para cobertura de 100% da pele</small>
+        </div>
+
+        <!-- Destaques Anatômicos do Livro -->
+        <div class="anvisa-callout">
+          <div class="anvisa-callout-icon">💡</div>
+          <div class="anvisa-callout-text">
+            <h5>Evidências do Caderno da Anvisa (Cap. 7):</h5>
+            <p>
+              • <strong>Polegares e Região Subungueal (Unhas):</strong> Concentram mais de 80% das bactérias transitórias e são as áreas mais negligenciadas.<br>
+              • <strong>Mito da Abanadinha:</strong> Deixe secar naturalmente sem abanar no ar (o álcool exige 20 a 30s de contato úmido para agir).<br>
+              • <strong>Torneira Manual:</strong> Na lavagem com sabonete, feche a torneira com o papel toalha para não recontaminar as mãos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABA 2: OS 5 MOMENTOS DA HIGIENE DAS MÃOS ================= -->
+      <section id="sectionMoments" class="hidden">
+        <div class="section-header">
+          <h2>🖐️ Os 5 Momentos para a Higiene das Mãos (OMS / Anvisa)</h2>
+          <p>O conceito que revolucionou a segurança do paciente unindo a "Zona do Paciente" e a "Área de Assistência à Saúde":</p>
+        </div>
+
+        <!-- Alternador entre Guia e Quiz -->
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+          <button id="btnSubGuide" class="btn-secondary active" style="padding:10px 18px; font-weight:800;">
+            📖 Guia dos 5 Momentos
+          </button>
+          <button id="btnSubQuiz" class="btn-secondary" style="padding:10px 18px; font-weight:800;">
+            🎯 Simulador Clínico: "Qual é o Momento?"
+          </button>
+        </div>
+
+        <!-- Sub-Seção 2A: Guia dos 5 Momentos -->
+        <div id="boxMomentsGuide">
+          <div id="momentsGuideContainer" class="moments-grid"></div>
+        </div>
+
+        <!-- Sub-Seção 2B: Quiz Interativo de Situações do Plantão -->
+        <div id="boxMomentsQuiz" class="hidden">
+          <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:24px; box-shadow:var(--shadow-sm); margin-bottom:16px;">
+            <div id="quizScenarioBox"></div>
+            <div id="quizFeedbackBox" class="feedback-box" style="margin-top:14px;"></div>
+            <div id="quizOptionsBox" style="display:flex; flex-direction:column; gap:8px; margin-top:14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABA 3: CERTIFICADO DE PROFICIÊNCIA ================= -->
+      <section id="sectionCertificate" class="hidden">
+        <div class="certificate-card">
+          <div id="certSealTitle" class="cert-badge">🏅 Selo de Proficiência em Higiene das Mãos</div>
+          <h2 style="font-size:1.8rem; color:#0369a1; font-weight:800; margin-bottom:4px;">Certificado de Conformidade Técnica</h2>
+          <p style="color:var(--text-muted); font-size:1rem; max-width:650px; margin:0 auto;">
+            Certificamos o domínio dos 5 passos anatômicos e dos 5 Momentos oficiais do <em>Caderno de Higienização das Mãos em Serviços de Saúde</em> da Anvisa.
+          </p>
+
+          <div class="cert-score-grid">
+            <div class="cert-stat">
+              <span>Etapas da Técnica</span>
+              <strong id="certStepsStatus">Validado</strong>
+            </div>
+            <div class="cert-stat">
+              <span>Os 5 Momentos</span>
+              <strong id="certMomentsScore">100%</strong>
+            </div>
+            <div class="cert-stat">
+              <span>Segurança do Paciente</span>
+              <strong style="color:#10b981;">MÁXIMA 🛡️</strong>
+            </div>
+          </div>
+
+          <div style="margin-top:28px;">
+            <button id="btnRestartAll" class="btn-primary">
+              <span>🔄</span> Praticar Novamente
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Rodapé Institucional Limpo -->
+  <footer class="footer-bar">
+    <div>
+      Documento de referência: <em>Série Segurança do Paciente e Qualidade em Serviços de Saúde: Higienização das Mãos em Serviços de Saúde</em> (Anvisa / Ministério da Saúde / OMS).
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="audio.js"></script>
+  <script src="cases_data.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="game.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const dom = {
+        toggleAudioBtn: document.getElementById('toggleAudioBtn'),
+        badgeProgressText: document.getElementById('badgeProgressText'),
+
+        // Abas
+        tabStepsBtn: document.getElementById('tabStepsBtn'),
+        tabMomentsBtn: document.getElementById('tabMomentsBtn'),
+        tabCertBtn: document.getElementById('tabCertBtn'),
+        sectionSteps: document.getElementById('sectionSteps'),
+        sectionMoments: document.getElementById('sectionMoments'),
+        sectionCertificate: document.getElementById('sectionCertificate'),
+
+        // Trilha 1: Etapas
+        btnMethodAlcohol: document.getElementById('btnMethodAlcohol'),
+        btnMethodSoap: document.getElementById('btnMethodSoap'),
+        stepsContainer: document.getElementById('stepsContainer'),
+        stepsFeedback: document.getElementById('stepsFeedback'),
+        btnVerifySteps: document.getElementById('btnVerifySteps'),
+
+        // Trilha 2: 5 Momentos
+        btnSubGuide: document.getElementById('btnSubGuide'),
+        btnSubQuiz: document.getElementById('btnSubQuiz'),
+        boxMomentsGuide: document.getElementById('boxMomentsGuide'),
+        boxMomentsQuiz: document.getElementById('boxMomentsQuiz'),
+        momentsGuideContainer: document.getElementById('momentsGuideContainer'),
+        quizScenarioBox: document.getElementById('quizScenarioBox'),
+        quizOptionsBox: document.getElementById('quizOptionsBox'),
+        quizFeedbackBox: document.getElementById('quizFeedbackBox'),
+
+        // Trilha 3: Certificado
+        certSealTitle: document.getElementById('certSealTitle'),
+        certStepsStatus: document.getElementById('certStepsStatus'),
+        certMomentsScore: document.getElementById('certMomentsScore'),
+        btnRestartAll: document.getElementById('btnRestartAll')
+      };
+
+      const game = new window.HospitalGameController();
+      game.init(dom);
+
+      dom.toggleAudioBtn.addEventListener('click', () => {
+        const audio = window.hospitalAudio;
+        audio.isMuted = !audio.isMuted;
+        dom.toggleAudioBtn.textContent = audio.isMuted ? '🔇 Mudo' : '🔊 Som';
+      });
+    });
+  </script>
+</body>
+</html>
