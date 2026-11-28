@@ -1,5 +1,5 @@
-# 🧼 Higiene das Mãos em Serviços de Saúde
-### Baseado no Caderno Oficial da Anvisa / Ministério da Saúde / OMS
+# 🧼 O Plantão da Assepsia: A Jornada do Téc. Lucas
+### Simulador Clínico & Storytelling em Enfermagem • Anvisa / Ministério da Saúde / OMS
 
 > **Referência Oficial:**  
 > *Série Segurança do Paciente e Qualidade em Serviços de Saúde: Caderno de Higienização das Mãos em Serviços de Saúde* (Anvisa / OPAS / OMS).
@@ -8,34 +8,38 @@
 
 ## 🚀 Como Executar
 
-- Abra diretamente o arquivo **[index.html](file:///c:/Users/samue/Downloads/jogo/index.html)** com um duplo clique no seu navegador; ou
+- Abra **[index.html](file:///c:/Users/samue/Downloads/jogo/index.html)** diretamente no seu navegador; ou
 - Acesse **[http://localhost:8000](http://localhost:8000)** (servidor local ativo).
-- Funciona 100% offline, em qualquer dispositivo (computador, tablet ou celular), com design clean em tons claros e sem necessidade de câmera.
+- Funciona 100% offline, em qualquer dispositivo (desktop, tablet ou celular), sem dependências externas.
 
 ---
 
-## 📚 Estrutura do Treinamento
+## 📖 A Nova Abordagem (Storytelling em 1º Lugar)
 
-### 🧴 1. As Etapas da Técnica (Capítulo 7 da Anvisa)
-- **Fricção com Preparação Alcoólica (20 a 30 segundos):**
-  - Aplicação na palma em concha ➡️ Fricção palma com palma ➡️ Palma no dorso com dedos entrelaçados ➡️ Espaços interdigitais ➡️ Dorso dos dedos (gancho) ➡️ Rotação dos polegares ➡️ Polpas e unhas na palma ➡️ Fricção dos punhos e secagem natural.
-- **Lavagem com Água e Sabonete Líquido (40 a 60 segundos):**
-  - Molhar mãos sem encostar na pia ➡️ Sabonete suficiente ➡️ Fricção anatômica completa ➡️ Enxágue unidirecional dedos-punhos ➡️ Secagem com papel toalha e fechamento da torneira com o mesmo papel.
-- **Destaques Anatômicos:** Justificativas do porquê o polegar e a região subungueal (unhas) acumulam mais de 80% das bactérias transitórias.
+O jogo coloca o jogador na rotina real de um **Técnico de Enfermagem (Lucas Silva)** em um plantão hospitalar de 12 horas (das 07:00h às 19:00h):
+
+1. **Fase 1 • Abertura do Turno (07:00h):**
+   - Diálogo com a Enfª. Clara (Supervisora).
+   - **Quebra-Cabeça Anatômico da Técnica:** Encaixe das 5 etapas da fricção alcoólica (*Palmas ➡️ Dorsos e Interdigitais ➡️ Gancho/Articulações ➡️ Polegares e Unhas ➡️ Punhos e Secagem Natural*) para carregar 100% de assepsia inicial.
+   - Opção de iniciar imediatamente a ronda clínica com o botão *⚡ Pular para a Ronda*.
+
+2. **Fase 2 • Ronda Clínica dos Leitos (08:30h às 18:15h):**
+   - Casos reais de enfermaria e semi-intensiva (Sr. Geraldo, Dna. Tereza, Carlos, Dna. Zilda e Alarme da Bomba de Infusão).
+   - **Fluxo Guiado em 2 Passos:**
+     - **Passo 1:** Seleção do Momento correto entre os **5 Momentos da OMS**.
+     - **Passo 2:** Escolha da técnica mandatória da Anvisa (**🧴 Fricção Alcoólica** vs. **🚰 Água e Sabonete Líquido**).
+   - **Feedback Didático Duplo:** Explica individualmente cada acerto e cada erro, destacando as regras de sujidade visível, fluidos corporais e esporos de *Clostridioides difficile*.
+
+3. **Fase 3 • Encerramento & Parecer da CCIH (19:00h):**
+   - Auditoria pela Dra. Helena (Comissão de Controle de Infecção Hospitalar).
+   - Estatísticas reais baseadas no desempenho do jogador: casos de 1ª tentativa, índice de biossegurança e incidência de risco de IRAS.
+   - **Certificado Oficial de Conformidade Técnica:** Visualização e impressão/salvamento em PDF.
 
 ---
 
-### 🖐️ 2. Os 5 Momentos da Higiene das Mãos (OMS / Anvisa)
-- **Guia dos 5 Momentos:**
-  - **Momento 1:** Antes de contato com o paciente
-  - **Momento 2:** Antes de realizar procedimento limpo/asséptico
-  - **Momento 3:** Após risco de exposição a fluidos corporais
-  - **Momento 4:** Após contato com o paciente
-  - **Momento 5:** Após contato com áreas próximas ao paciente
-- **Simulador Interativo:** Cenários clínicos reais para você identificar o momento exato da higienização com base no conceito da **Zona do Paciente** e **Área de Assistência**.
+## 🛠️ Arquitetura do Projeto (100% Limpa)
 
----
-
-### 🏅 3. Certificado de Proficiência Técnica
-- Validação do domínio das etapas e dos momentos.
-- Emissão do selo institucional de proficiência técnica da Anvisa / OMS.
+- `index.html`: Interface visual novel moderna, sem scripts ou abas concorrentes.
+- `style.css`: Estilização compacta, responsiva e institucional.
+- `app.js`: Código ES6+ único, contendo áudio Web Audio API nativo, confetes em canvas e lógica clínica da Anvisa/OMS.
+- `images/`: Ilustrações exclusivas do protagonista e da enfermaria hospitalar.

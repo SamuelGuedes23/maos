@@ -3,216 +3,305 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Higiene das Mãos - Caderno Oficial da Anvisa / OMS</title>
+  <title>O Plantão do Téc. Lucas • Biossegurança & Higiene das Mãos (Anvisa / OMS)</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Canvas para Micro-Partículas de Vitória / Confetes -->
+  <canvas id="confettiCanvas"></canvas>
 
-  <!-- Barra de Cabeçalho Institucional (Design Clean) -->
-  <header class="header-bar">
-    <div class="brand">
-      <div class="brand-icon">🧼</div>
-      <div class="brand-text">
-        <h1>Higiene das Mãos em Serviços de Saúde</h1>
-        <span>Série Segurança do Paciente e Qualidade • Anvisa / Ministério da Saúde / OMS</span>
+  <!-- Cabeçalho Hospitalar Oficial -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-logo">🧼</div>
+      <div class="brand-info">
+        <h1>O Plantão da Assepsia</h1>
+        <p>Jornada de Biossegurança em Enfermagem • Diretrizes Anvisa / OMS</p>
       </div>
     </div>
-    <div class="header-right">
-      <div id="badgeProgressText" style="font-size:0.85rem; font-weight:700; color:var(--primary); background:var(--primary-light); padding:6px 14px; border-radius:20px;">
-        0/3 Concluídos
+
+    <!-- Indicadores do Plantão em Tempo Real -->
+    <div class="header-metrics">
+      <div class="metric-pill">
+        <span class="metric-icon">⏰</span>
+        <div class="metric-data">
+          <small>Horário</small>
+          <strong id="clockDisplay">07:00h</strong>
+        </div>
       </div>
-      <button id="toggleAudioBtn" class="btn-secondary">🔊 Som</button>
+      <div class="metric-pill">
+        <span class="metric-icon">🛡️</span>
+        <div class="metric-data">
+          <small>Biossegurança</small>
+          <strong id="safetyDisplay">100%</strong>
+        </div>
+      </div>
+      <button id="btnAudioToggle" class="btn-icon" title="Alternar som">🔊</button>
+      <button id="btnOpenGuide" class="btn-secondary" title="Consultar manual da Anvisa">📚 Manual Rápido</button>
     </div>
   </header>
 
-  <!-- Abas de Navegação Superior -->
-  <nav class="nav-tabs-container">
-    <button id="tabStepsBtn" class="tab-btn active">
-      <span>🧴</span> 1. Os 5 Passos da Técnica (Anvisa)
-    </button>
-    <button id="tabMomentsBtn" class="tab-btn">
-      <span>🖐️</span> 2. Os 5 Momentos (OMS)
-    </button>
-    <button id="tabCertBtn" class="tab-btn">
-      <span>🏅</span> 3. Certificado de Proficiência
-    </button>
-  </nav>
+  <!-- Container Principal do Jogo -->
+  <main class="app-main">
+    
+    <!-- Barra de Progresso da Jornada (7 Etapas) -->
+    <nav class="timeline-nav" aria-label="Linha do Tempo do Plantão">
+      <div class="timeline-steps" id="timelineSteps">
+        <!-- Gerado via JavaScript: 7 nós cronológicos das 07:00h às 19:00h -->
+      </div>
+    </nav>
 
-  <!-- Palco Central -->
-  <main class="main-stage">
-    <div class="content-card">
+    <!-- O Palco da Narrativa (Visual Novel) -->
+    <section class="story-theater">
+      <!-- Cenário de Fundo (Enfermaria Hospitalar) -->
+      <div class="theater-backdrop" style="background-image: url('images/hospital_enfermaria.jpg');">
+        <div class="backdrop-gradient"></div>
+      </div>
 
-      <!-- ================= ABA 1: OS 5 PASSOS DA TÉCNICA (CAPÍTULO 7) ================= -->
-      <section id="sectionSteps">
-        <div class="section-header">
-          <h2>🧴 Os 5 Passos Anatômicos da Técnica</h2>
-          <p>Baseado no Capítulo 7 do Caderno da Anvisa. Arraste e solte os 5 passos para ordenar a sequência oficial:</p>
-        </div>
-
-        <!-- Seletor de Procedimento (Álcool vs Sabão) -->
-        <div class="method-switch">
-          <button id="btnMethodAlcohol" class="method-btn active">
-            <span>🧴</span> Fricção Alcoólica (20 a 30s)
-          </button>
-          <button id="btnMethodSoap" class="method-btn">
-            <span>🚰</span> Lavagem com Água e Sabonete (40 a 60s)
-          </button>
-        </div>
-
-        <!-- Feedback de Validação -->
-        <div id="stepsFeedback" class="feedback-box"></div>
-
-        <!-- Lista de Cartões (5 Passos Arrastáveis) -->
-        <div id="stepsContainer" class="steps-grid"></div>
-
-        <!-- Botão de Verificação -->
-        <div style="margin-top: 18px; display:flex; justify-content:space-between; align-items:center;">
-          <button id="btnVerifySteps" class="btn-primary">
-            <span>🔍</span> Validar Sequência da Anvisa
-          </button>
-          <small style="color:var(--text-muted); font-weight:600;">5 passos anatômicos essenciais para cobertura de 100% da pele</small>
-        </div>
-
-        <!-- Destaques Anatômicos do Livro -->
-        <div class="anvisa-callout">
-          <div class="anvisa-callout-icon">💡</div>
-          <div class="anvisa-callout-text">
-            <h5>Evidências do Caderno da Anvisa (Cap. 7):</h5>
-            <p>
-              • <strong>Polegares e Região Subungueal (Unhas):</strong> Concentram mais de 80% das bactérias transitórias e são as áreas mais negligenciadas.<br>
-              • <strong>Mito da Abanadinha:</strong> Deixe secar naturalmente sem abanar no ar (o álcool exige 20 a 30s de contato úmido para agir).<br>
-              • <strong>Torneira Manual:</strong> Na lavagem com sabonete, feche a torneira com o papel toalha para não recontaminar as mãos.
-            </p>
+      <!-- Área de Personagem e Diálogo -->
+      <div class="theater-content">
+        <!-- Retrato do Personagem -->
+        <div class="character-card">
+          <div class="character-avatar-frame">
+            <img id="charAvatar" src="images/tecnico_enfermagem.jpg" alt="Técnico de Enfermagem" class="character-avatar">
+            <span class="character-status-dot"></span>
           </div>
         </div>
-      </section>
 
-      <!-- ================= ABA 2: OS 5 MOMENTOS DA HIGIENE DAS MÃOS ================= -->
-      <section id="sectionMoments" class="hidden">
-        <div class="section-header">
-          <h2>🖐️ Os 5 Momentos para a Higiene das Mãos (OMS / Anvisa)</h2>
-          <p>O conceito que revolucionou a segurança do paciente unindo a "Zona do Paciente" e a "Área de Assistência à Saúde":</p>
-        </div>
-
-        <!-- Alternador entre Guia e Quiz -->
-        <div style="display:flex; gap:10px; margin-bottom:20px;">
-          <button id="btnSubGuide" class="btn-secondary active" style="padding:10px 18px; font-weight:800;">
-            📖 Guia dos 5 Momentos
-          </button>
-          <button id="btnSubQuiz" class="btn-secondary" style="padding:10px 18px; font-weight:800;">
-            🎯 Simulador Clínico: "Qual é o Momento?"
-          </button>
-        </div>
-
-        <!-- Sub-Seção 2A: Guia dos 5 Momentos -->
-        <div id="boxMomentsGuide">
-          <div id="momentsGuideContainer" class="moments-grid"></div>
-        </div>
-
-        <!-- Sub-Seção 2B: Quiz Interativo de Situações do Plantão -->
-        <div id="boxMomentsQuiz" class="hidden">
-          <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:24px; box-shadow:var(--shadow-sm); margin-bottom:16px;">
-            <div id="quizScenarioBox"></div>
-            <div id="quizFeedbackBox" class="feedback-box" style="margin-top:14px;"></div>
-            <div id="quizOptionsBox" style="display:flex; flex-direction:column; gap:8px; margin-top:14px;"></div>
+        <!-- Balão de Fala e Contexto da Situação Clínica -->
+        <div class="dialogue-card">
+          <div class="dialogue-header">
+            <span class="speaker-tag" id="speakerTag">Enfª. Clara (Supervisora)</span>
+            <span class="location-tag" id="locationTag">📍 Entrada da Enfermaria 4B</span>
+          </div>
+          <div class="dialogue-body">
+            <p id="dialogueText">"Bom dia, Lucas! Bem-vindo ao plantão. Lembre-se da regra da Anvisa: ao chegar ao hospital para iniciar o turno, a PRIMEIRA higienização DEVE ser com água e sabonete líquido (40 a 60s) para remover sujidades da rua e microbiota transitória! Vamos à pia realizar a sequência dos 5 passos!"</p>
+          </div>
+          <div class="clinical-context" id="clinicalContextBox">
+            <span class="context-label">📋 Caso Clínico:</span>
+            <p id="contextText">Início do plantão hospitalar (07:00h). A Anvisa determina que a primeira higienização do turno exige lavagem obrigatória com água e sabonete líquido (40 a 60s).</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ================= ABA 3: CERTIFICADO DE PROFICIÊNCIA ================= -->
-      <section id="sectionCertificate" class="hidden">
-        <div class="certificate-card">
-          <div id="certSealTitle" class="cert-badge">🏅 Selo de Proficiência em Higiene das Mãos</div>
-          <h2 style="font-size:1.8rem; color:#0369a1; font-weight:800; margin-bottom:4px;">Certificado de Conformidade Técnica</h2>
-          <p style="color:var(--text-muted); font-size:1rem; max-width:650px; margin:0 auto;">
-            Certificamos o domínio dos 5 passos anatômicos e dos 5 Momentos oficiais do <em>Caderno de Higienização das Mãos em Serviços de Saúde</em> da Anvisa.
-          </p>
+    <!-- Deck de Ação Interativa (Muda de acordo com a fase da cena) -->
+    <section class="action-deck" id="actionDeck">
 
-          <div class="cert-score-grid">
-            <div class="cert-stat">
-              <span>Etapas da Técnica</span>
-              <strong id="certStepsStatus">Validado</strong>
+      <!-- ================= MODO A: QUEBRA-CABEÇA DOS 5 PASSOS (ABERTURA) ================= -->
+      <div id="deckPuzzle" class="deck-mode">
+        <div class="deck-header">
+          <div class="deck-title-wrap">
+            <span class="phase-pill">Fase 1 • Abertura (07:00h)</span>
+            <h3>🧼 Quebra-Cabeça: 1ª Higienização do Plantão (Água e Sabonete Líquido)</h3>
+            <p>A Anvisa determina que a primeira higienização do turno deve ser com água e sabonete líquido (40 a 60s). Monte a sequência correta dos 5 passos nos slots para carregar a barreira inicial:</p>
+          </div>
+          <button id="btnSkipPuzzle" class="btn-ghost" title="Pular quebra-cabeça e iniciar a ronda clínica">⚡ Pular para a Ronda</button>
+        </div>
+
+        <!-- Tabuleiro com os 5 Slots -->
+        <div class="puzzle-board" id="puzzleBoard">
+          <!-- 5 slots preenchíveis (1º ao 5º) -->
+        </div>
+
+        <!-- Bancada com as Peças Soltas -->
+        <div class="puzzle-bench-section">
+          <div class="bench-header">
+            <span>📦 Peças Soltas (Clique na peça para encaixar no próximo slot):</span>
+            <button id="btnResetPuzzle" class="btn-sm">🔄 Desmontar Peças</button>
+          </div>
+          <div class="puzzle-bench" id="puzzleBench">
+            <!-- 5 peças soltas desordenadas -->
+          </div>
+        </div>
+
+        <!-- Validação do Quebra-Cabeça -->
+        <div class="deck-footer">
+          <div id="puzzleFeedback" class="feedback-msg"></div>
+          <button id="btnValidatePuzzle" class="btn-primary">🛡️ Validar Assepsia e Iniciar Ronda</button>
+        </div>
+      </div>
+
+      <!-- ================= MODO B: DECISÃO CLÍNICA GUIADA (CASOS 1 A 5) ================= -->
+      <div id="deckDecision" class="deck-mode hidden">
+        <div class="deck-header">
+          <div class="deck-title-wrap">
+            <span class="phase-pill">Fase 2 • Ronda Clínica</span>
+            <h3 id="caseTitle">Conduta de Enfermagem para o Leito</h3>
+            <p>Siga os 2 passos obrigatórios de biossegurança preconizados pela Anvisa e OMS:</p>
+          </div>
+        </div>
+
+        <div class="decision-steps-container">
+          <!-- Passo 1: Qual dos 5 Momentos da OMS? -->
+          <div class="step-card active" id="cardStep1">
+            <div class="step-card-header">
+              <span class="step-number">Passo 1</span>
+              <h4>Qual dos 5 Momentos da OMS se aplica a esta situação?</h4>
+              <span class="step-badge" id="badgeStep1">Selecione uma opção</span>
             </div>
-            <div class="cert-stat">
-              <span>Os 5 Momentos</span>
-              <strong id="certMomentsScore">100%</strong>
-            </div>
-            <div class="cert-stat">
-              <span>Segurança do Paciente</span>
-              <strong style="color:#10b981;">MÁXIMA 🛡️</strong>
+            <div class="moments-grid" id="momentsGrid">
+              <!-- Botões dos 5 Momentos -->
             </div>
           </div>
 
-          <div style="margin-top:28px;">
-            <button id="btnRestartAll" class="btn-primary">
-              <span>🔄</span> Praticar Novamente
-            </button>
+          <!-- Passo 2: Álcool vs Sabonete? -->
+          <div class="step-card locked" id="cardStep2">
+            <div class="step-card-header">
+              <span class="step-number">Passo 2</span>
+              <h4>Qual técnica de higienização a Anvisa exige agora?</h4>
+              <span class="step-badge" id="badgeStep2">Aguardando Passo 1</span>
+            </div>
+            <div class="methods-grid">
+              <button class="method-card" data-method="alcohol" id="btnMethodAlcohol">
+                <span class="method-icon">🧴</span>
+                <div class="method-info">
+                  <strong>Fricção Alcoólica (20 a 30s)</strong>
+                  <small>Padrão de rotina quando as mãos <strong>NÃO</strong> têm sujidade visível. Rápido e eficaz.</small>
+                </div>
+              </button>
+              <button class="method-card" data-method="soap" id="btnMethodSoap">
+                <span class="method-icon">🚰</span>
+                <div class="method-info">
+                  <strong>Água e Sabonete Líquido (40 a 60s)</strong>
+                  <small>Obrigatória com sujidade visível, sangue, fluidos ou esporos de <em>C. difficile</em>.</small>
+                </div>
+              </button>
+            </div>
           </div>
         </div>
-      </section>
 
-    </div>
+        <!-- Feedback Didático e Ação -->
+        <div class="deck-footer">
+          <div id="decisionFeedback" class="feedback-msg"></div>
+          <button id="btnConfirmDecision" class="btn-primary">🔍 Confirmar Conduta</button>
+          <button id="btnNextCase" class="btn-success hidden">➡️ Próximo Leito</button>
+        </div>
+      </div>
+
+      <!-- ================= MODO C: FECHAMENTO DO PLANTÃO (EPÍLOGO & CERTIFICADO) ================= -->
+      <div id="deckEpilogue" class="deck-mode hidden">
+        <div class="epilogue-container">
+          <div class="epilogue-medal">🏆</div>
+          <span class="phase-pill">Fase 3 • Encerramento (19:00h)</span>
+          <h2>Plantão Finalizado com Sucesso!</h2>
+          <p class="epilogue-intro">Acompanhamos todos os atendimentos do seu plantão de 12 horas. Confira o parecer oficial da Comissão de Controle de Infecção Hospitalar (CCIH):</p>
+
+          <!-- Métricas Reais do Jogador -->
+          <div class="epilogue-stats">
+            <div class="stat-box">
+              <span class="stat-label">Acertos de 1ª Tentativa</span>
+              <strong class="stat-val" id="statFirstTry">3/3</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Índice de Biossegurança</span>
+              <strong class="stat-val" id="statSafety" style="color:var(--success);">100%</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Incidência de Quebra (IRAS)</span>
+              <strong class="stat-val" id="statIras" style="color:var(--success);">0,0% 🛡️</strong>
+            </div>
+          </div>
+
+          <!-- Parecer Escrito da CCIH -->
+          <div class="ccih-report">
+            <strong>📋 Parecer Oficial da CCIH:</strong>
+            <p id="ccihReportText">Excelente técnica! Você aplicou corretamente os 5 Momentos e identificou com rigor o uso obrigatório do sabão contra os esporos de C. difficile.</p>
+          </div>
+
+          <!-- Ações Finais -->
+          <div class="epilogue-buttons">
+            <button id="btnOpenCertModal" class="btn-primary">🏅 Visualizar Certificado de Proficiência</button>
+            <button id="btnRestartGame" class="btn-secondary">🔄 Iniciar Novo Plantão</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
   </main>
 
-  <!-- Rodapé Institucional Limpo -->
-  <footer class="footer-bar">
-    <div>
-      Documento de referência: <em>Série Segurança do Paciente e Qualidade em Serviços de Saúde: Higienização das Mãos em Serviços de Saúde</em> (Anvisa / Ministério da Saúde / OMS).
+  <!-- ================= MODAL DO CERTIFICADO ================= -->
+  <div class="modal-overlay hidden" id="modalCert">
+    <div class="modal-card cert-card">
+      <button class="modal-close" id="btnCloseCertModal">✕</button>
+      <div class="cert-header">
+        <div class="cert-seal">🏅</div>
+        <h2>Certificado de Conformidade Técnica</h2>
+        <span>Série Segurança do Paciente • Anvisa / Ministério da Saúde / OMS</span>
+      </div>
+      <div class="cert-body">
+        <p>Certificamos que o profissional atuante como <strong>Técnico de Enfermagem</strong> concluiu com louvor o plantão hospitalar, demonstrando domínio pleno da sequência anatômica da higienização das mãos, aplicação dos <strong>5 Momentos da OMS</strong> e critério correto no uso de <strong>preparações alcoólicas e água e sabonete</strong>.</p>
+        <div class="cert-badges-row">
+          <div class="cert-badge-item">
+            <small>Sequência dos 5 Passos</small>
+            <strong id="certBadgeSteps">100% Validado</strong>
+          </div>
+          <div class="cert-badge-item">
+            <small>Biossegurança do Plantão</small>
+            <strong id="certBadgeSafety">100%</strong>
+          </div>
+          <div class="cert-badge-item">
+            <small>Controle Infeccioso</small>
+            <strong style="color:var(--success);">Zero IRAS 🛡️</strong>
+          </div>
+        </div>
+      </div>
+      <div class="cert-footer">
+        <button id="btnPrintCert" class="btn-primary">🖨️ Imprimir / Salvar PDF</button>
+        <button id="btnCloseCert" class="btn-secondary">Voltar ao Jogo</button>
+      </div>
     </div>
-  </footer>
+  </div>
 
-  <!-- Scripts -->
-  <script src="audio.js"></script>
-  <script src="cases_data.js"></script>
-  <script src="puzzles.js"></script>
-  <script src="game.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const dom = {
-        toggleAudioBtn: document.getElementById('toggleAudioBtn'),
-        badgeProgressText: document.getElementById('badgeProgressText'),
+  <!-- ================= MODAL DO MANUAL RÁPIDO DA ANVISA ================= -->
+  <div class="modal-overlay hidden" id="modalGuide">
+    <div class="modal-card guide-card">
+      <button class="modal-close" id="btnCloseGuideModal">✕</button>
+      <h3>📚 Manual Rápido da Anvisa / OMS</h3>
+      <div class="guide-tabs">
+        <button class="guide-tab active" data-target="guideMoments">🖐️ Os 5 Momentos</button>
+        <button class="guide-tab" data-target="guideMethods">🧴 Álcool vs Sabonete</button>
+        <button class="guide-tab" data-target="guideSteps">🧩 Os 5 Passos Anatômicos</button>
+      </div>
+      
+      <div class="guide-content" id="guideMoments">
+        <ul class="guide-list">
+          <li><strong>1. Antes de contato com o paciente:</strong> Protege o paciente contra patógenos transportados nas mãos do profissional.</li>
+          <li><strong>2. Antes de procedimento limpo/asséptico:</strong> Protege o paciente contra infecções em cateteres, punções, curativos e vias aéreas.</li>
+          <li><strong>3. Após risco de exposição a fluidos corporais:</strong> Protege o profissional e o ambiente (obrigatório logo após retirar as luvas).</li>
+          <li><strong>4. Após contato com o paciente:</strong> Protege o ambiente hospitalar ao sair da Zona do Paciente.</li>
+          <li><strong>5. Após contato com áreas próximas ao paciente:</strong> Mesmo sem tocar no paciente (móveis, monitores, grades da cama).</li>
+        </ul>
+      </div>
 
-        // Abas
-        tabStepsBtn: document.getElementById('tabStepsBtn'),
-        tabMomentsBtn: document.getElementById('tabMomentsBtn'),
-        tabCertBtn: document.getElementById('tabCertBtn'),
-        sectionSteps: document.getElementById('sectionSteps'),
-        sectionMoments: document.getElementById('sectionMoments'),
-        sectionCertificate: document.getElementById('sectionCertificate'),
+      <div class="guide-content hidden" id="guideMethods">
+        <div class="guide-comparison">
+          <div class="comp-box">
+            <h4>🧴 Fricção Alcoólica (20 a 30s)</h4>
+            <p>Padrão ouro de rotina na ausência de sujidade visível. Mais rápido, altamente bactericida e não agride a barreira cutânea.</p>
+            <small>⚠️ <em>Nunca abanar as mãos no ar. Deixar secar naturalmente para agir.</em></small>
+          </div>
+          <div class="comp-box">
+            <h4>🚰 Lavagem com Água e Sabão (40 a 60s)</h4>
+            <p><strong>Obrigatória ao iniciar o plantão</strong> (ao chegar da rua para o ambiente hospitalar), e sempre que houver sujidade visível, sangue, matéria orgânica ou esporos de <em>Clostridioides difficile</em>.</p>
+            <small>⚠️ <em>O álcool NÃO mata esporos bacterianos! Fechar a torneira sempre com papel-toalha descartável.</em></small>
+          </div>
+        </div>
+      </div>
 
-        // Trilha 1: Etapas
-        btnMethodAlcohol: document.getElementById('btnMethodAlcohol'),
-        btnMethodSoap: document.getElementById('btnMethodSoap'),
-        stepsContainer: document.getElementById('stepsContainer'),
-        stepsFeedback: document.getElementById('stepsFeedback'),
-        btnVerifySteps: document.getElementById('btnVerifySteps'),
+      <div class="guide-content hidden" id="guideSteps">
+        <ol class="guide-steps-list">
+          <li><strong>1º Passo • Molhar e Ensaboar Palmas:</strong> Molhar as mãos sem encostar na pia, aplicar sabonete líquido suficiente e ensaboar as palmas.</li>
+          <li><strong>2º Passo • Dorsos e Interdigitais:</strong> Palma sobre o dorso oposto com dedos entrelaçados em ambas as mãos.</li>
+          <li><strong>3º Passo • Articulações (Gancho):</strong> Dorso dos dedos engatados em gancho contra a palma oposta.</li>
+          <li><strong>4º Passo • Polegares e Unhas:</strong> Fricção rotativa dos polegares e unhas/polpas em concha na palma (área com >80% das bactérias).</li>
+          <li><strong>5º Passo • Punhos, Enxágue e Torneira:</strong> Fricção dos punhos, enxágue, secagem com papel-toalha e fechamento da torneira manual com o papel.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
 
-        // Trilha 2: 5 Momentos
-        btnSubGuide: document.getElementById('btnSubGuide'),
-        btnSubQuiz: document.getElementById('btnSubQuiz'),
-        boxMomentsGuide: document.getElementById('boxMomentsGuide'),
-        boxMomentsQuiz: document.getElementById('boxMomentsQuiz'),
-        momentsGuideContainer: document.getElementById('momentsGuideContainer'),
-        quizScenarioBox: document.getElementById('quizScenarioBox'),
-        quizOptionsBox: document.getElementById('quizOptionsBox'),
-        quizFeedbackBox: document.getElementById('quizFeedbackBox'),
-
-        // Trilha 3: Certificado
-        certSealTitle: document.getElementById('certSealTitle'),
-        certStepsStatus: document.getElementById('certStepsStatus'),
-        certMomentsScore: document.getElementById('certMomentsScore'),
-        btnRestartAll: document.getElementById('btnRestartAll')
-      };
-
-      const game = new window.HospitalGameController();
-      game.init(dom);
-
-      dom.toggleAudioBtn.addEventListener('click', () => {
-        const audio = window.hospitalAudio;
-        audio.isMuted = !audio.isMuted;
-        dom.toggleAudioBtn.textContent = audio.isMuted ? '🔇 Mudo' : '🔊 Som';
-      });
-    });
-  </script>
+  <!-- Script Principal Único e Limpo -->
+  <script src="app.js"></script>
 </body>
 </html>
